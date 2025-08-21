@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Data App</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h2 class="mb-4 text-center">User Information Management</h2>
+
+      <!-- Form Section -->
+      <div class="row g-3 form-section">
+        <div class="col-md-2">
+          <label for="userId" class="form-label">User ID</label>
+          <input type="text" class="form-control" id="userId" required />
+          <div class="invalid-feedback">
+            User ID must be 3-8 letters/numbers
+          </div>
+        </div>
+        <div class="col-md-2">
+          <label for="firstName" class="form-label">First Name</label>
+          <input type="text" class="form-control" id="firstName" required />
+          <div class="invalid-feedback">First name must be 2-30 letters</div>
+        </div>
+        <div class="col-md-2">
+          <label for="lastName" class="form-label">Last Name</label>
+          <input type="text" class="form-control" id="lastName" required />
+          <div class="invalid-feedback">Last name must be 2-30 letters</div>
+        </div>
+        <div class="col-md-3">
+          <label for="email" class="form-label">Email</label>
+          <input type="email" class="form-control" id="email" required />
+          <div class="invalid-feedback">Please enter a valid email</div>
+        </div>
+        <div class="col-md-3">
+          <label for="phone" class="form-label">Phone</label>
+          <input type="text" class="form-control" id="phone" required />
+          <div class="invalid-feedback">
+            Phone must be 10 digits (not starting with 0)
+          </div>
+        </div>
+        <div class="col-md-12">
+          <label for="address" class="form-label">Address</label>
+          <input type="text" class="form-control" id="address" required />
+          <div class="invalid-feedback">
+            Address must be at least 6 characters
+          </div>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="text-center mb-4">
+        <button class="btn btn-primary me-2" id="addBtn" onclick="addUser()">
+          Add
+        </button>
+        <button
+          class="btn btn-success me-2"
+          id="saveBtn"
+          onclick="saveUser()"
+          style="display: none"
+        >
+          Save
+        </button>
+        <button
+          class="btn btn-secondary me-2"
+          id="cancelBtn"
+          onclick="cancelEdit()"
+          style="display: none"
+        >
+          Cancel
+        </button>
+        <button
+          class="btn btn-info me-2"
+          id="searchBtn"
+          onclick="searchUsers()"
+        >
+          Search
+        </button>
+        <button class="btn btn-warning" id="clearBtn" onclick="clearFields()">
+          Clear
+        </button>
+      </div>
+
+      <!-- Alert Container -->
+      <div id="alertContainer"></div>
+
+      <!-- Table Section -->
+      <div class="mt-4" id="tableSection" style="display: none">
+        <h3 class="text-center" id="tableTitle">Users</h3>
+        <div class="table-responsive">
+          <table class="table table-bordered table-striped" id="userTable">
+            <thead>
+              <tr>
+                <th>User ID</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th>Edit</th>
+                <th>Delete</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <!-- Pagination Centered -->
+        <nav aria-label="User table pagination">
+          <ul class="pagination justify-content-center" id="pagination"></ul>
+        </nav>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
